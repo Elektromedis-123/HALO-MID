@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALO MID</title>
+<meta name="description" content="HALO MID adalah portal layanan pasien untuk pengaduan, pertanyaan dan masukan ke humas rumah sakit. Pasien memilih topik, mengisi formulir, menerima nomor tiket, mengecek status tindak lanjut, mengisi survei kepuasan, dan membaca informasi jadwal serta FAQ. Petugas humas punya panel untuk membalas dan memperbarui status. Mirip helpdesk atau layanan aduan publik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],heading:['Plus Jakarta Sans','sans-serif']}}}}</script>
+<style>
+html,:root,:root[data-theme]{color-scheme:light!important}
+body{background:#F4F9FB;color:#0F172A}
+input,select,textarea{background-color:#fff;color:#0F172A}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+input,select,textarea{font-size:16px!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #0284c7;outline-offset:2px}
+body.adm #topbar,body.adm>header,body.adm>footer{display:none}body.adm main{max-width:none;padding:0}body.adm #demo{margin:12px}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body class="antialiased font-sans selection:bg-sky-100">
+
+<!-- Bar atas -->
+<div id="topbar" class="bg-sky-900 text-sky-100 text-xs py-2 px-4">
+ <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 text-center">
+  <div class="flex items-center gap-2"><i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-sky-300"></i><span><strong class="text-white">HALO MID</strong> • Pusat Informasi &amp; Pengaduan Pasien UPTD RSUD Muhammad Irsyad Djuwaeli Labuan</span></div>
+  <div class="flex items-center gap-4 flex-wrap justify-center">
+   <span class="text-white font-bold flex items-center gap-1"><i data-lucide="phone-call" class="w-3.5 h-3.5 text-rose-400"></i><span>IGD 24 Jam: <span class="k-igd"></span></span></span>
+   <a href="#" class="k-wa-link text-emerald-300 font-bold hover:text-emerald-200 flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WA Humas: <span class="k-wa"></span></span></a>
+   <button type="button" data-go="humas" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Panel Humas</span></button>
+  </div>
+ </div>
+</div>
+
+<!-- Kepala & menu -->
+<header class="bg-white border-b border-sky-100">
+ <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+   <div class="space-y-2.5 max-w-2xl">
+    <div class="flex items-center gap-3">
+     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0"><i data-lucide="hospital" class="w-6 h-6"></i></div>
+     <div><p class="font-heading text-2xl font-extrabold text-sky-900 leading-none">HALO MID</p><p class="text-xs text-slate-500 mt-1">Layanan Humas &amp; Sahabat Pasien RSUD Labuan</p></div>
+    </div>
+    <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight pt-2">Bagaimana Pengalaman Berobat Anda Hari Ini?</h1>
+    <p class="text-sm text-slate-600 leading-relaxed">Kami hadir untuk mendengarkan keluhan, menjawab pertanyaan seputar jadwal dokter, alur BPJS, jam besuk pasien, serta menerima penilaian kepuasan pelayanan dari pasien dan keluarga.</p>
+   </div>
+   <div class="bg-gradient-to-br from-sky-700 to-teal-700 text-white rounded-2xl p-5 shadow-md lg:w-80 shrink-0 space-y-3">
+    <div class="flex items-center justify-between"><span class="text-xs font-bold text-sky-100">Meja Informasi Lobi</span>
+     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> Melayani</span></div>
+    <p class="text-sm text-sky-50 leading-relaxed">Kunjungi Loket Humas di Lobi Utama (<span class="k-jam"></span>) atau hubungi kami:</p>
+    <div class="grid grid-cols-2 gap-2 pt-1 text-center text-xs font-bold">
+     <div class="py-2 px-3 rounded-xl bg-rose-600">IGD: <span class="k-igd"></span></div>
+     <a href="#" class="k-wa-link py-2 px-3 rounded-xl bg-white text-sky-900 hover:bg-sky-50">Chat WA Humas</a>
+    </div>
+   </div>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-7" role="tablist" aria-label="Menu layanan">
+   <button type="button" data-tab="pengaduan" class="nav p-4 rounded-2xl border text-left transition"><div class="ic w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 bg-sky-50 text-sky-600"><i data-lucide="message-square-warning" class="w-5 h-5"></i></div><p class="font-heading font-bold text-sm">Pengaduan &amp; Masukan</p><p class="d text-xs mt-0.5">Sampaikan keluhan atau saran berobat</p></button>
+   <button type="button" data-tab="kepuasan" class="nav p-4 rounded-2xl border text-left transition"><div class="ic w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 bg-amber-50 text-amber-600"><i data-lucide="smile-plus" class="w-5 h-5"></i></div><p class="font-heading font-bold text-sm">Kepuasan Pasien</p><p class="d text-xs mt-0.5">Beri nilai pelayanan RSUD Labuan</p></button>
+   <button type="button" data-tab="informasi" class="nav p-4 rounded-2xl border text-left transition"><div class="ic w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 bg-teal-50 text-teal-600"><i data-lucide="book-open-check" class="w-5 h-5"></i></div><p class="font-heading font-bold text-sm">Informasi &amp; Jadwal RS</p><p class="d text-xs mt-0.5">Jadwal poli, jam besuk &amp; alur BPJS</p></button>
+   <button type="button" data-tab="cek-status" class="nav p-4 rounded-2xl border text-left transition"><div class="ic w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 bg-indigo-50 text-indigo-600"><i data-lucide="search-check" class="w-5 h-5"></i></div><p class="font-heading font-bold text-sm">Cek Status Laporan</p><p class="d text-xs mt-0.5">Pantau tindak lanjut laporan Anda</p></button>
+  </div>
+ </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+ <div id="demo" class="hidden mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">Mode uji coba: penyimpanan bersama belum tersambung, data hanya tersimpan di peramban ini.</div>
+
+ <!-- PANEL PENGADUAN (formulir Templat 2) -->
+ <section id="p-pengaduan" class="panel grid lg:grid-cols-12 gap-7 items-start">
+  <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+   <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-6">
+    <div><h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">Formulir Pengaduan &amp; Informasi</h2><p class="text-sm text-slate-500 mt-1">Pilih topik laporan Anda di bawah ini. Setiap laporan ditindaklanjuti tim Humas bersama unit terkait.</p></div>
+    <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold shrink-0">Respon Cepat</span>
+   </div>
+   <div id="struk" class="hidden"></div>
+   <form id="f" class="space-y-4" novalidate>
+    <input type="hidden" id="kat" value="Keluhan Pelayanan Medis">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="katbtn">
+     <button type="button" data-cat="Keluhan Pelayanan Medis" class="cat p-3 rounded-xl text-sm font-bold text-left transition min-h-[44px]">Pelayanan Medis</button>
+     <button type="button" data-cat="Fasilitas &amp; Sarana" class="cat p-3 rounded-xl text-sm font-bold text-left transition min-h-[44px]">Fasilitas &amp; Sarana</button>
+     <button type="button" data-cat="Administrasi &amp; BPJS" class="cat p-3 rounded-xl text-sm font-bold text-left transition min-h-[44px]">Administrasi / BPJS</button>
+     <button type="button" data-cat="Permintaan Informasi Publik" class="cat p-3 rounded-xl text-sm font-bold text-left transition min-h-[44px]">Informasi Publik</button>
+     <button type="button" data-cat="Saran &amp; Apresiasi" class="cat p-3 rounded-xl text-sm font-bold text-left transition min-h-[44px] col-span-2">Saran &amp; Apresiasi Petugas</button>
+    </div>
+    <div>
+     <div><label for="tgll" class="block text-sm font-bold text-slate-700 mb-1">Tanggal Laporan <span class="text-rose-600">*</span></label>
+      <input type="date" id="tgll" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 focus:bg-white focus:border-teal-600 outline-none"></div>
+    </div>
+    <div id="idbox" class="grid sm:grid-cols-2 gap-3.5">
+     <div><label for="nama" class="block text-sm font-bold text-slate-700 mb-1">Nama Anda <span class="text-rose-600">*</span></label><input type="text" id="nama" autocomplete="name" placeholder="Nama lengkap" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 focus:border-teal-600 outline-none"></div>
+     <div><label for="hp" class="block text-sm font-bold text-slate-700 mb-1">No. WhatsApp / HP <span class="text-rose-600">*</span></label><input type="tel" id="hp" autocomplete="tel" placeholder="0812xxxxxxxx" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 focus:border-teal-600 outline-none"></div>
+    </div>
+    <div><label for="judul" class="block text-sm font-bold text-slate-700 mb-1">Ringkasan Judul <span class="text-rose-600">*</span></label><input type="text" id="judul" maxlength="120" placeholder="Contoh: Jadwal poli saraf atau keluhan antrean" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 focus:border-teal-600 outline-none"></div>
+    <div><label for="isi" class="block text-sm font-bold text-slate-700 mb-1">Ceritakan Detail Pesan Anda <span class="text-rose-600">*</span></label><textarea id="isi" rows="4" maxlength="2000" placeholder="Tuliskan detail kejadian atau pertanyaan Anda..." class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 focus:border-teal-600 outline-none"></textarea></div>
+    <div id="ferr" role="alert" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold"></div>
+    <button type="submit" id="kirim" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold shadow-md shadow-teal-600/20 flex items-center justify-center gap-2 transition"><i data-lucide="send" class="w-4 h-4"></i><span>Kirim Sekarang</span></button>
+   </form>
+  </div>
+  <div class="lg:col-span-4 space-y-5">
+   <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm space-y-4">
+    <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+    <h3 class="font-heading text-base font-extrabold text-slate-900">Jaminan Kenyamanan Pasien</h3>
+    <ul class="space-y-3 text-sm text-slate-600 leading-relaxed">
+     <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i><span><strong>Tidak memengaruhi pelayanan:</strong> pengaduan Anda tidak mengurangi hak maupun kualitas perawatan medis Anda.</span></li>
+     <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i><span><strong>Gratis:</strong> seluruh layanan informasi dan pengaduan Humas bebas biaya.</span></li>
+     <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-teal-600 shrink-0 mt-1"></i><span><strong>Respon cepat:</strong> laporan diverifikasi petugas Humas pada hari kerja yang sama.</span></li>
+    </ul>
+   </div>
+   <div class="bg-sky-900 text-white rounded-3xl p-6 shadow-sm space-y-3">
+    <h3 class="font-heading text-base font-extrabold">Sudah Pernah Melapor?</h3>
+    <p class="text-sm text-sky-200 leading-relaxed">Cek perkembangan laporan atau jawaban pertanyaan Anda dengan nomor tiket.</p>
+    <button type="button" data-go="cek-status" class="w-full py-2.5 px-4 rounded-xl bg-white text-sky-900 hover:bg-sky-50 font-bold text-sm transition min-h-[44px]">Buka Halaman Cek Status</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- PANEL KEPUASAN -->
+ <section id="p-kepuasan" class="panel hidden max-w-3xl mx-auto">
+  <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
+    <div><h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">Survei Kepuasan Pelayanan Pasien</h2><p class="text-sm text-slate-500 mt-0.5">Bantu kami meningkatkan kualitas pelayanan RSUD Labuan.</p></div>
+    <div class="px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-center shrink-0"><span class="text-xs text-amber-800 font-semibold block">Skor Kepuasan Pasien</span><span id="skor" class="font-heading text-xl font-extrabold text-amber-700 whitespace-nowrap">–</span></div>
+   </div>
+   <form id="fs" class="mt-6 space-y-5" novalidate>
+    <div><p class="block text-sm font-bold text-slate-700 mb-2.5">Seberapa puas Anda dengan pelayanan kami? <span class="text-rose-600">*</span></p>
+     <div class="grid grid-cols-5 gap-2" id="bintang"></div>
+     <p id="blabel" class="text-sm font-bold text-amber-700 mt-2">Pilihan Anda: 5 — Sangat Puas</p></div>
+    <div><label for="snama" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Pasien / Keluarga (opsional)</label><input type="text" id="snama" placeholder="Boleh dikosongkan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-sky-600 outline-none"></div>
+    <div><label for="skomen" class="block text-sm font-bold text-slate-700 mb-1.5">Kesan &amp; Saran Perbaikan <span class="text-rose-600">*</span></label><textarea id="skomen" rows="3" maxlength="1000" placeholder="Ceritakan pengalaman pelayanan dokter, perawat, kebersihan ruangan, atau pendaftaran..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-sky-600 outline-none"></textarea></div>
+    <div id="smsg" role="status" class="hidden p-3.5 rounded-2xl text-sm font-bold"></div>
+    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-bold shadow-sm flex items-center justify-center gap-2 transition"><i data-lucide="heart" class="w-4 h-4"></i><span>Kirim Penilaian Kepuasan</span></button>
+   </form>
+   <div class="mt-8 pt-6 border-t border-slate-100"><h3 class="font-heading text-sm font-extrabold text-slate-900 mb-3">Ulasan Pasien Terbaru</h3><div id="ulasan" class="space-y-2.5"></div></div>
+  </div>
+ </section>
+
+ <!-- PANEL INFORMASI -->
+ <section id="p-informasi" class="panel hidden space-y-6">
+  <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+   <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">Informasi Layanan Pasien RSUD Labuan</h2>
+   <p class="text-sm text-slate-500 mt-1">Informasi penting bagi pasien rawat jalan, rawat inap, maupun keluarga pengunjung.</p>
+   <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-2"><div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center"><i data-lucide="calendar-days" class="w-5 h-5"></i></div><h3 class="font-heading font-bold text-base">Jam Pendaftaran Poliklinik</h3>
+     <ul class="text-sm text-slate-700 space-y-1.5"><li>• <strong>Senin – Kamis:</strong> 07.30 – 12.00 WIB</li><li>• <strong>Jumat:</strong> 07.30 – 11.00 WIB</li><li>• <strong>Sabtu:</strong> 08.00 – 11.00 WIB</li><li>• <strong>IGD &amp; Kebidanan (PONEK):</strong> buka 24 jam</li></ul></div>
+    <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-100 space-y-2"><div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5"></i></div><h3 class="font-heading font-bold text-base">Jam Besuk Rawat Inap</h3>
+     <ul class="text-sm text-slate-700 space-y-1.5"><li>• <strong>Siang:</strong> 11.00 – 13.00 WIB</li><li>• <strong>Sore:</strong> 17.00 – 19.00 WIB</li><li>• Pengunjung dibatasi maksimal 2 orang secara bergantian.</li></ul></div>
+    <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-100 space-y-2"><div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center"><i data-lucide="file-badge" class="w-5 h-5"></i></div><h3 class="font-heading font-bold text-base">Syarat Berobat BPJS &amp; Umum</h3>
+     <ul class="text-sm text-slate-700 space-y-1.5"><li>• <strong>Pasien BPJS:</strong> KTP, kartu BPJS/Mobile JKN &amp; surat rujukan FKTP yang masih berlaku.</li><li>• <strong>Pasien umum:</strong> KTP atau Kartu Keluarga.</li><li>• <strong>Kondisi darurat IGD:</strong> langsung dilayani tanpa surat rujukan.</li></ul></div>
+   </div>
+  </div>
+  <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-3">
+   <h3 class="font-heading text-lg font-extrabold text-slate-900">Pertanyaan yang Sering Ditanyakan (FAQ)</h3>
+   <details class="rounded-2xl border border-slate-200 group" open><summary class="px-4 py-3.5 cursor-pointer font-bold text-sm text-slate-900 flex justify-between gap-3 list-none">Bagaimana cara daftar antrean poliklinik lewat HP (Mobile JKN)?<i data-lucide="chevron-down" class="w-4 h-4 text-sky-600 shrink-0 group-open:rotate-180 transition"></i></summary><div class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Buka aplikasi <strong>Mobile JKN</strong>, pilih menu <em>Pendaftaran Pelayanan (Antrean)</em>, pilih faskes <strong>UPTD RSUD Muhammad Irsyad Djuwaeli Labuan</strong>, pilih poli tujuan dan tanggal kunjungan, lalu simpan kode booking Anda.</div></details>
+   <details class="rounded-2xl border border-slate-200 group"><summary class="px-4 py-3.5 cursor-pointer font-bold text-sm text-slate-900 flex justify-between gap-3 list-none">Di mana mengurus surat keterangan medis atau resume medis pasien?<i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 group-open:rotate-180 transition"></i></summary><div class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Datang ke <strong>Loket Informasi &amp; Rekam Medis</strong> di gedung rawat jalan dengan membawa fotokopi KTP pasien serta surat kuasa bermeterai apabila diwakilkan keluarga.</div></details>
+   <details class="rounded-2xl border border-slate-200 group"><summary class="px-4 py-3.5 cursor-pointer font-bold text-sm text-slate-900 flex justify-between gap-3 list-none">Bagaimana jika ada kendala kartu BPJS di loket?<i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 group-open:rotate-180 transition"></i></summary><div class="px-4 pb-4 text-sm text-slate-600 leading-relaxed">Temui petugas <strong>Duta Layanan / Informasi BPJS</strong> di lobi pendaftaran atau hubungi WhatsApp Humas di <strong class="k-wa"></strong> untuk dibantu pengecekan kepesertaan.</div></details>
+  </div>
+ </section>
+
+ <!-- PANEL CEK STATUS -->
+ <section id="p-cek-status" class="panel hidden max-w-3xl mx-auto">
+  <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-5">
+   <div><h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">Cek Status Pengaduan / Pertanyaan Anda</h2><p class="text-sm text-slate-500 mt-1">Masukkan nomor tiket yang Anda terima setelah mengirim laporan untuk melihat tanggapan tim Humas.</p></div>
+   <form id="fc" class="flex flex-col sm:flex-row gap-2.5" novalidate>
+    <label for="kode" class="sr-only">Nomor tiket</label>
+    <input type="text" id="kode" autocapitalize="characters" placeholder="Contoh: HM-2026-7K4QP" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 font-mono uppercase focus:bg-white focus:border-sky-600 outline-none">
+    <button type="submit" class="px-6 py-3 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-bold shrink-0 transition">Cek Status</button>
+   </form>
+   <div id="hasilcek"></div>
+  </div>
+ </section>
+
+ <!-- PANEL HUMAS -->
+ <section id="p-humas" class="panel hidden">
+  <div id="kunci" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-slate-200/90 p-8 shadow-sm text-center space-y-3">
+   <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto"><i data-lucide="lock" class="w-7 h-7"></i></div>
+   <h2 class="font-heading text-xl font-extrabold text-slate-900">Khusus Petugas Humas</h2>
+   <p id="kuncimsg" class="text-sm text-slate-600 leading-relaxed">Memeriksa akses…</p>
+   <button type="button" data-go="pengaduan" class="px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm min-h-[44px]">Kembali ke halaman pasien</button>
+  </div>
+  <div id="login" class="hidden min-h-[100vh] bg-gradient-to-br from-sky-900 via-slate-900 to-teal-900 flex items-center justify-center p-4">
+   <form id="flogin" class="w-full max-w-sm bg-white rounded-3xl shadow-xl p-7 space-y-4" novalidate>
+    <div class="text-center space-y-2"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-600 to-teal-600 text-white flex items-center justify-center mx-auto"><i data-lucide="hospital" class="w-7 h-7"></i></div>
+     <p class="font-heading text-2xl font-extrabold text-sky-900">HALO MID</p><p id="ljudul" class="text-sm text-slate-500">Masuk ke Control Panel Humas</p></div>
+    <div><label for="luser" class="block text-sm font-bold text-slate-700 mb-1">Email petugas</label><input id="luser" type="email" autocomplete="username" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none focus:border-sky-600"></div>
+    <div><label for="lpass" class="block text-sm font-bold text-slate-700 mb-1">Kata sandi</label><input id="lpass" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none focus:border-sky-600"></div>
+    <div id="lpass2box" class="hidden"><label for="lpass2" class="block text-sm font-bold text-slate-700 mb-1">Ulangi kata sandi</label><input id="lpass2" type="password" autocomplete="new-password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none focus:border-sky-600"></div>
+    <p id="lerr" class="text-sm text-rose-700" role="alert"></p>
+    <button type="submit" id="lbtn" class="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold">Masuk</button>
+    <button type="button" id="lupa" class="w-full py-1 text-sm font-semibold text-sky-700 hover:underline">Lupa kata sandi?</button>
+    <button type="button" data-go="pengaduan" class="w-full py-2 text-sm font-semibold text-slate-500 hover:text-sky-700">Kembali ke halaman pasien</button>
+   </form>
+  </div>
+  <div id="cp" class="hidden">
+   <div class="bg-slate-900 text-white">
+    <div class="px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
+     <div class="flex items-center gap-2.5 mr-auto"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center"><i data-lucide="layout-grid" class="w-5 h-5"></i></div><div><p class="font-heading font-extrabold leading-none">HALO MID <span class="text-sky-300">Control Panel</span></p><p class="text-xs text-slate-400 mt-0.5">Humas RSUD Labuan</p></div></div>
+     <input type="search" id="gcari" placeholder="Cari tiket (nomor, nama, judul)…" aria-label="Cari tiket" class="!bg-slate-800 !text-white placeholder:!text-slate-400 border border-slate-700 rounded-xl px-3.5 py-2 w-full sm:w-72 order-last sm:order-none outline-none">
+     <span id="peran" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold border border-emerald-600/40"></span>
+     <button type="button" data-go="pengaduan" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-semibold flex items-center gap-1.5"><i data-lucide="external-link" class="w-4 h-4"></i><span>Halaman Pasien</span></button>
+     <button type="button" id="keluar" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-semibold flex items-center gap-1.5"><i data-lucide="log-out" class="w-4 h-4"></i><span>Keluar</span></button>
+    </div>
+   </div>
+   <div class="flex flex-col lg:flex-row min-h-[80vh]">
+    <aside class="lg:w-72 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-5 order-last lg:order-first">
+     <h3 class="font-heading font-extrabold text-sm text-slate-900 mb-3">Informasi Umum</h3>
+     <dl id="info" class="divide-y divide-slate-100 text-sm"></dl>
+     <h3 class="font-heading font-extrabold text-sm text-slate-900 mt-6 mb-3">Statistik Status</h3>
+     <div id="sbar" class="space-y-3"></div>
+    </aside>
+    <div class="flex-1 min-w-0 p-4 sm:p-6 bg-slate-100">
+     <nav id="crumb" class="text-sm text-slate-500 mb-4 flex flex-wrap items-center gap-1.5" aria-label="Lokasi"></nav>
+     <div id="cpdyn"></div>
+  <div id="v-tiket" class="grid lg:grid-cols-12 gap-6 items-start">
+   <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden">
+    <div class="p-4 sm:p-5 border-b border-slate-100 grid sm:grid-cols-12 gap-2.5">
+     <input type="search" id="cari" placeholder="Cari nomor tiket, nama, atau judul..." aria-label="Cari laporan" class="sm:col-span-7 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 focus:bg-white outline-none">
+     <select id="fstat" aria-label="Saring status" class="sm:col-span-5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-semibold text-slate-700 outline-none"><option value="all">Semua status</option></select>
+    </div>
+    <div id="daftar" class="divide-y divide-slate-100 max-h-[640px] overflow-y-auto"></div>
+   </div>
+   <div id="detail" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 lg:sticky lg:top-4"></div>
+  </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="bg-white border-t border-sky-100 py-8 text-sm text-slate-500">
+ <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+  <div><p class="font-heading font-bold text-slate-900">HALO MID · UPTD RSUD Muhammad Irsyad Djuwaeli Labuan</p><p class="mt-0.5">Jl. Raya Labuan - Pandeglang, Kec. Labuan, Kab. Pandeglang, Banten 42264</p></div>
+  <div class="sm:text-right"><p>IGD 24 Jam: <strong class="text-slate-800 k-igd"></strong> • WhatsApp Humas: <strong class="text-slate-800 k-wa"></strong></p><p class="mt-0.5">&copy; 2026 HALO MID · <a href="#humas" data-go="humas" class="underline hover:text-sky-700">Masuk panel humas</a></p></div>
+ </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getFirestore,doc,setDoc,getDoc,updateDoc,deleteDoc,collection,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {firebaseConfig} from './firebase-config.js';
+{
+/* Ganti kontak resmi di sini */
+let KONTAK={igd:'(0253) 801-234',wa:'0812-3456-7890',waIntl:'6281234567890',jam:'Senin–Jumat, 08.00–16.00 WIB'};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const fmt=t=>{try{return new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+const fmtD=d=>{if(!d)return'–';const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})};
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const STAT=[{l:'Diterima Humas',c:'bg-amber-100 text-amber-900 border-amber-300'},{l:'Diteruskan ke Bagian Terkait',c:'bg-sky-100 text-sky-900 border-sky-300'},{l:'Dalam Tindak Lanjut',c:'bg-indigo-100 text-indigo-900 border-indigo-300'},{l:'Selesai',c:'bg-emerald-100 text-emerald-900 border-emerald-300'}];
+const badge=i=>{const s=STAT[i]||STAT[0];return`<span class="px-2.5 py-1 rounded-full text-xs font-bold border whitespace-nowrap ${s.c}">${s.l}</span>`};
+const NILAI=[['😞','Kurang'],['😐','Cukup'],['🙂','Baik'],['😊','Puas'],['🤩','Sangat Puas']];
+
+function applyKontak(){$$('.k-igd').forEach(e=>e.textContent=KONTAK.igd);$$('.k-wa').forEach(e=>e.textContent=KONTAK.wa);$$('.k-jam').forEach(e=>e.textContent=KONTAK.jam);
+$$('.k-wa-link').forEach(a=>{a.href='https://wa.me/'+String(KONTAK.waIntl).replace(/\D/g,'');a.target='_blank';a.rel='noopener noreferrer'})}
+applyKontak();
+$('#tgll').max=today();$('#tgll').value=today();
+$('#fstat').innerHTML+='<option value="proses">Semua dalam proses</option>'+STAT.map((s,i)=>`<option value="${i}">${s.l}</option>`).join('');
+
+/* penyimpanan */
+let db=null,tiket=[],survei=[];
+const LS={t:'halomid-tiket',s:'halomid-survei'};
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+const lsPut=(k,r)=>{try{const a=lsGet(k).filter(x=>x.id!==r.id);a.push(r);localStorage.setItem(k,JSON.stringify(a))}catch(e){}};
+const lsDel=(k,id)=>{try{localStorage.setItem(k,JSON.stringify(lsGet(k).filter(x=>x.id!==id)))}catch(e){}};
+let admin=null;
+const pub=r=>({id:r.id,judul:r.judul,kategori:r.kategori,tglLapor:r.tglLapor||'',status:r.status,dibuat:r.dibuat,diubah:r.diubah,riwayat:r.riwayat||[]});
+const fb=initializeApp(firebaseConfig),fs=getFirestore(fb),auth=getAuth(fb);db=fs;
+let user=null,unsubA=null,loginMsg='';
+const store={
+ put:async(col,r)=>{
+  if(col==='survei'){await setDoc(doc(fs,'survei',r.id),r);return}
+  if(admin&&tiket.some(x=>x.id===r.id)){await updateDoc(doc(fs,'aduan',r.id),{status:r.status,riwayat:r.riwayat,diubah:r.diubah});await setDoc(doc(fs,'status',r.id),pub(r));return}
+  await setDoc(doc(fs,'aduan',r.id),r);await setDoc(doc(fs,'status',r.id),pub(r))},
+ del:async(col,id)=>{await deleteDoc(doc(fs,'aduan',id));await deleteDoc(doc(fs,'status',id))},
+ get:async id=>{const s=await getDoc(doc(fs,'status',id));return s.exists()?s.data():null}
+};
+/* navigasi */
+const TABS=['pengaduan','kepuasan','informasi','cek-status','humas'];
+function show(t){if(!TABS.includes(t))t='pengaduan';if(t!=='humas')document.body.classList.remove('adm');
+ $$('.panel').forEach(p=>p.classList.toggle('hidden',p.id!=='p-'+t));
+ $$('.nav').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);
+  b.className='nav p-4 rounded-2xl text-left transition shadow-sm '+(on?'border-2 border-sky-600 bg-sky-600 text-white':'border border-slate-200 bg-white hover:border-sky-400 text-slate-900');
+  b.querySelector('.d').className='d text-xs mt-0.5 '+(on?'text-sky-100':'text-slate-500');
+  b.querySelector('.ic').classList.toggle('!bg-white/20',on);b.querySelector('.ic').classList.toggle('!text-white',on)});
+ renderAll()}
+const go=t=>{if(location.hash.slice(1)!==t)location.hash=t;show(t)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(!b)return;e.preventDefault();go(b.dataset.tab||b.dataset.go);if(b.dataset.go)$('main').scrollIntoView({behavior:'smooth',block:'start'})});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* formulir pengaduan (Templat 2) */
+function setCat(c){$('#kat').value=c;$$('.cat').forEach(b=>{const on=b.dataset.cat===c;b.setAttribute('aria-pressed',on);b.className=b.className.replace(/ (border-2 border-teal-600 bg-teal-50\/70 text-slate-900|border border-slate-200 bg-white text-slate-700)/g,'')+(on?' border-2 border-teal-600 bg-teal-50/70 text-slate-900':' border border-slate-200 bg-white text-slate-700')})}
+$$('.cat').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.cat)));setCat($('#kat').value);
+const mkId=()=>{const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';const a=new Uint32Array(5);crypto.getRandomValues(a);a.forEach(n=>r+=ch[n%ch.length]);return'HM-'+new Date().getFullYear()+'-'+r};
+$('#f').addEventListener('submit',async e=>{
+ e.preventDefault();const v=s=>$(s).value.trim(),anon=false,m=[];
+ if(!v('#nama'))m.push('nama');
+ if(!/^[0-9+\s-]{9,16}$/.test(v('#hp')))m.push('nomor WhatsApp/HP yang valid');
+ if(!v('#tgll'))m.push('tanggal laporan');
+ if(!v('#judul'))m.push('ringkasan judul');
+ if(v('#isi').length<10)m.push('detail pesan (minimal 10 karakter)');
+ const er=$('#ferr');if(m.length){er.textContent='Mohon lengkapi: '+m.join(', ')+'.';er.classList.remove('hidden');return}
+ er.classList.add('hidden');const btn=$('#kirim');btn.disabled=true;btn.classList.add('opacity-60');
+ const now=Date.now();
+ const r={id:mkId(),kategori:v('#kat'),tglLapor:v('#tgll'),anonim:anon,nama:anon?'':v('#nama'),hp:anon?'':v('#hp'),judul:v('#judul'),isi:v('#isi'),status:0,dibuat:now,diubah:now,riwayat:[{s:0,t:now,c:'Laporan diterima sistem HALO MID dan menunggu verifikasi petugas Humas.'}]};
+ try{await store.put('aduan',r);lsPut('halomid-milik',pub(r));
+  $('#f').classList.add('hidden');const st=$('#struk');st.className='pop mb-2 rounded-2xl bg-emerald-50 border border-emerald-200 p-5';
+  st.innerHTML=`<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><p class="text-sm font-bold text-emerald-800 flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Terima kasih! Laporan Anda telah diterima Humas RSUD Labuan.</span></p><p class="text-sm text-slate-600 mt-1">Simpan nomor laporan berikut untuk mengecek tanggapan petugas:</p><p class="font-mono text-2xl font-extrabold text-sky-900 mt-1 whitespace-nowrap">${esc(r.id)}</p><p class="text-xs text-slate-500 mt-0.5">Topik: <strong>${esc(r.kategori)}</strong></p><p id="salinok" class="text-xs text-emerald-700 mt-1" aria-live="polite"></p></div>
+  <div class="flex flex-wrap sm:flex-col gap-2 shrink-0"><button type="button" id="salin" class="px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">Salin Nomor</button><button type="button" id="cekini" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-sm">Cek Status Sekarang</button><button type="button" id="lagi" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-sm">Buat Laporan Baru</button></div></div>`;
+  icons();
+  $('#salin').onclick=()=>navigator.clipboard.writeText(r.id).then(()=>$('#salinok').textContent='Nomor tiket disalin.',()=>$('#salinok').textContent='Salin manual nomor di atas.');
+  $('#cekini').onclick=()=>{$('#kode').value=r.id;go('cek-status');cek(r.id)};
+  $('#lagi').onclick=()=>{$('#f').reset();setCat('Keluhan Pelayanan Medis');$('#tgll').value=today();st.className='hidden';$('#f').classList.remove('hidden')};
+ }catch(err){er.textContent='Laporan gagal terkirim. Periksa koneksi lalu coba lagi.';er.classList.remove('hidden')}
+ btn.disabled=false;btn.classList.remove('opacity-60');
+});
+
+/* cek status */
+const timeline=r=>{const rw=r.riwayat||[];return STAT.map((s,i)=>{const h=[...rw].reverse().find(x=>x.s===i),done=i<=r.status,last=i===STAT.length-1;
+ return`<div class="relative pl-6 ${last?'':'pb-4 border-l-2 '+(i<r.status?'border-emerald-500':'border-slate-200')}"><span class="absolute -left-[7px] top-0.5 w-3 h-3 rounded-full ${done?'bg-emerald-500 ring-4 ring-emerald-100':'bg-slate-300'}"></span><div class="flex flex-wrap items-center justify-between gap-1"><p class="text-sm font-bold ${done?'text-slate-900':'text-slate-400'}">${s.l}</p><span class="text-xs text-slate-400">${h?esc(fmt(h.t)):''}</span></div>${h&&h.c?`<p class="text-sm text-slate-600 mt-0.5 leading-relaxed whitespace-pre-wrap">${esc(h.c)}</p>`:''}</div>`}).join('')};
+async function cek(id){id=(id||'').trim().toUpperCase();const o=$('#hasilcek');if(!id){o.innerHTML='';return}
+ o.innerHTML='<p class="text-sm text-slate-500">Mencari…</p>';let r=null;try{r=await store.get(id)}catch(e){}
+ if(!r){o.innerHTML=`<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">Nomor tiket <strong>${esc(id)}</strong> tidak ditemukan. Pastikan penulisannya benar (contoh: HM-2026-7K4QP).</div>`;return}
+ o.innerHTML=`<div class="pop rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3.5"><div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 pb-3"><div><span class="font-mono text-xs font-extrabold text-teal-700">${esc(r.id)}</span><h4 class="font-heading font-bold text-slate-900 mt-0.5">${esc(r.judul)}</h4></div>${badge(r.status)}</div>
+ <div class="grid grid-cols-2 gap-2 text-sm bg-white p-3 rounded-lg border border-slate-100"><div><span class="text-slate-400 block text-xs">Kategori</span><strong class="text-slate-800">${esc(r.kategori)}</strong></div><div class="col-span-2"><span class="text-slate-400 block text-xs">Tanggal laporan</span><strong class="text-slate-800">${esc(r.tglLapor?fmtD(r.tglLapor):fmt(r.dibuat))}</strong></div></div>
+ <div class="pt-1 pl-2">${timeline(r)}</div></div>`}
+$('#fc').addEventListener('submit',e=>{e.preventDefault();cek($('#kode').value)});
+
+/* survei */
+let nilai=5;
+function renderBintang(){$('#bintang').innerHTML=NILAI.map(([em,l],i)=>{const on=i+1===nilai;return`<button type="button" data-n="${i+1}" aria-pressed="${on}" class="p-2 sm:p-3 rounded-2xl text-center transition ${on?'border-2 border-amber-400 bg-amber-50 text-amber-950':'border border-slate-200 bg-slate-50 text-slate-600'}"><span class="text-xl block" aria-hidden="true">${em}</span><span class="text-xs font-bold block mt-1 leading-tight">${l}</span></button>`}).join('');$('#blabel').textContent=`Pilihan Anda: ${nilai} — ${NILAI[nilai-1][1]}`}
+$('#bintang').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){nilai=+b.dataset.n;renderBintang()}});renderBintang();
+$('#fs').addEventListener('submit',async e=>{e.preventDefault();const msg=$('#smsg'),k=$('#skomen').value.trim();
+ const say=(t,ok)=>{msg.textContent=t;msg.className='p-3.5 rounded-2xl text-sm font-bold '+(ok?'bg-emerald-50 border border-emerald-200 text-emerald-800':'bg-rose-50 border border-rose-200 text-rose-700')};
+ if(k.length<5){say('Mohon tuliskan kesan dan saran Anda.',false);return}
+ try{await store.put('survei',{id:'S'+Date.now()+Math.floor(Math.random()*1e4),nilai,nama:$('#snama').value.trim(),komentar:k,dibuat:Date.now()});$('#fs').reset();nilai=5;renderBintang();say('Terima kasih atas penilaian Anda! Masukan Anda sangat berarti bagi peningkatan mutu layanan RSUD Labuan.',true)}
+ catch(err){say('Penilaian gagal terkirim. Coba lagi.',false)}});
+const rata=()=>survei.length?(survei.reduce((a,s)=>a+(+s.nilai||0),0)/survei.length).toFixed(1):null;
+const kartuSurvei=s=>`<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60"><div class="flex justify-between gap-2 items-center"><strong class="text-sm text-slate-900">${s.nama?esc(s.nama):'Anonim'}</strong><span class="text-xs font-bold text-amber-700 whitespace-nowrap">${esc(s.nilai)}/5 · ${esc((NILAI[s.nilai-1]||['',''])[1])}</span></div><p class="text-sm text-slate-600 mt-1 whitespace-pre-wrap">${esc(s.komentar)}</p><p class="text-xs text-slate-400 mt-1">${esc(fmt(s.dibuat))}</p></div>`;
+
+/* control panel humas */
+let pilih=null,konfirm=false,view='home',tcari='',isOwner=false;
+const TILES=[
+ {g:'Pengaduan Pasien',ic:'inbox',items:[
+  {v:'tiket',f:'all',l:'Kotak Masuk',ic:'inbox',c:'bg-sky-600',n:()=>tiket.length},
+  {v:'tiket',f:'0',l:'Laporan Baru',ic:'bell-ring',c:'bg-amber-500',n:()=>tiket.filter(t=>t.status===0).length},
+  {v:'tiket',f:'proses',l:'Dalam Proses',ic:'loader',c:'bg-indigo-600',n:()=>tiket.filter(t=>t.status===1||t.status===2).length},
+  {v:'tiket',f:'3',l:'Selesai',ic:'check-circle-2',c:'bg-emerald-600',n:()=>tiket.filter(t=>t.status===3).length},
+  {v:'tiket',f:'all',l:'Cari Tiket',ic:'search',c:'bg-slate-700',focus:true}]},
+ {g:'Survei & Analitik',ic:'bar-chart-3',items:[
+  {v:'survei',l:'Survei Kepuasan',ic:'smile-plus',c:'bg-amber-500',n:()=>survei.length},
+  {v:'statistik',l:'Statistik Laporan',ic:'pie-chart',c:'bg-teal-600'},
+  {v:'ekspor',l:'Ekspor Data',ic:'file-spreadsheet',c:'bg-green-700'}]},
+ {g:'Pengaturan Portal',ic:'settings',items:[
+  {v:'kontak',l:'Kontak & Jam Layanan',ic:'phone',c:'bg-rose-600'},
+  {v:'akses',l:'Akses Petugas',ic:'users',c:'bg-violet-600'},
+  {go:'pengaduan',l:'Lihat Halaman Pasien',ic:'monitor-smartphone',c:'bg-sky-800'}]}];
+const VNAME={home:'Beranda',tiket:'Kotak Masuk',survei:'Survei Kepuasan',statistik:'Statistik Laporan',ekspor:'Ekspor Data',kontak:'Kontak & Jam Layanan',akses:'Akses Petugas'};
+let alat='';
+function cpGo(v,f){view=v;if(v==='tiket'){$('#fstat').value=f||'all';if(f!==undefined)$('#cari').value=tcari}renderHumas();$('main').scrollIntoView({block:'start'})}
+$('#gcari').addEventListener('input',e=>{tcari=e.target.value;$('#cari').value=tcari;if(view!=='tiket'){view='tiket';$('#fstat').value='all';renderHumas()}else renderDaftar()});
+['#cari','#fstat'].forEach(s=>$(s).addEventListener('input',renderDaftar));
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tile]');if(t){const [gi,ii]=t.dataset.tile.split('.').map(Number),it=TILES[gi].items[ii];if(it.go){go(it.go);return}cpGo(it.v,it.f);if(it.focus)setTimeout(()=>$('#cari').focus(),50);return}
+ const c=e.target.closest('[data-crumb]');if(c){cpGo('home')}});
+const ERRL={'auth/invalid-credential':'Email atau kata sandi salah.','auth/wrong-password':'Email atau kata sandi salah.','auth/user-not-found':'Email atau kata sandi salah.','auth/invalid-email':'Format email tidak benar.','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.','auth/network-request-failed':'Koneksi internet bermasalah.'};
+$('#keluar').addEventListener('click',()=>signOut(auth));
+$('#flogin').addEventListener('submit',async e=>{e.preventDefault();const u=$('#luser').value.trim(),pw=$('#lpass').value,er=$('#lerr');er.textContent='';loginMsg='';
+ if(!u||!pw){er.textContent='Isi email dan kata sandi.';return}
+ $('#lbtn').disabled=true;try{await signInWithEmailAndPassword(auth,u,pw);$('#lpass').value=''}catch(err){er.textContent=ERRL[err.code]||'Gagal masuk ('+err.code+').'}$('#lbtn').disabled=false});
+$('#lupa').addEventListener('click',async()=>{const u=$('#luser').value.trim(),er=$('#lerr');if(!u){er.textContent='Isi email Anda dulu, lalu tekan Lupa kata sandi.';return}
+ try{await sendPasswordResetEmail(auth,u);er.textContent='Tautan untuk mengganti kata sandi sudah dikirim ke email tersebut.'}catch(err){er.textContent=ERRL[err.code]||'Gagal mengirim email.'}});
+function row(l,v){return`<div class="flex justify-between gap-3 py-2"><dt class="text-slate-500">${l}</dt><dd class="font-bold text-slate-900 text-right">${v}</dd></div>`}
+function renderHumas(){
+ const cp=$('#cp'),lg=$('#login');document.body.classList.add('adm');
+ if(!admin){cp.classList.add('hidden');lg.classList.remove('hidden');
+  $('#ljudul').textContent=user&&admin===null?'Memeriksa akses akun…':'Masuk ke Control Panel Humas';if(loginMsg)$('#lerr').textContent=loginMsg;icons();return}
+ lg.classList.add('hidden');cp.classList.remove('hidden');
+ $('#peran').textContent=user?user.email:'';
+ const c=[0,0,0,0];tiket.forEach(t=>c[t.status]=(c[t.status]||0)+1);const rr=rata(),td=today();
+ const hari=tiket.filter(t=>(t.tglLapor||'')===td).length,last=tiket.reduce((m,t)=>Math.max(m,t.diubah||t.dibuat||0),0);
+ $('#info').innerHTML=row('Total laporan',tiket.length)+row('Laporan hari ini',hari)+row('Belum ditanggapi',c[0])+row('Skor kepuasan',rr?rr+' / 5':'–')+row('Responden survei',survei.length)+row('Aktivitas terakhir',last?esc(fmt(last)):'–')+row('Penyimpanan','Firebase Firestore');
+ const tot=Math.max(tiket.length,1);
+ $('#sbar').innerHTML=STAT.map((s,i)=>`<div><div class="flex justify-between text-xs mb-1"><span class="text-slate-600">${s.l}</span><strong>${c[i]}</strong></div><div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full ${['bg-amber-500','bg-sky-500','bg-indigo-500','bg-emerald-500'][i]}" style="width:${Math.round(c[i]/tot*100)}%"></div></div></div>`).join('');
+ $('#crumb').innerHTML=view==='home'?'<span class="font-bold text-slate-900">Beranda</span>':`<button type="button" data-crumb class="text-sky-700 font-semibold hover:underline">Beranda</button><span aria-hidden="true">›</span><span class="font-bold text-slate-900">${VNAME[view]}</span>`;
+ $('#v-tiket').classList.toggle('hidden',view!=='tiket');
+ const d=$('#cpdyn');
+ if(view==='tiket'){d.innerHTML='';renderDaftar();renderDetail()}
+ else if(view==='home'){if(d.contains(document.activeElement)&&document.activeElement.id==='alat'){fillTiles();return}
+  d.innerHTML=`<div class="mb-4"><input type="search" id="alat" value="${esc(alat)}" placeholder="Cari menu alat…" aria-label="Cari menu" class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 outline-none focus:border-sky-600"></div><div id="tiles" class="space-y-5"></div>`;
+  $('#alat').addEventListener('input',e=>{alat=e.target.value;fillTiles()});fillTiles()}
+ else if(view==='survei')d.innerHTML=`<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6"><div class="flex flex-wrap justify-between gap-2 mb-4"><h2 class="font-heading font-extrabold text-lg">Hasil Survei Kepuasan</h2><span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-sm font-bold text-amber-800">Rata-rata ${rr?rr+' / 5':'–'} · ${survei.length} responden</span></div>${NILAI.map((n,i)=>{const k=survei.filter(s=>+s.nilai===i+1).length;return`<div class="flex items-center gap-3 text-sm mb-2"><span class="w-24 shrink-0">${n[1]}</span><div class="flex-1 h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:${survei.length?Math.round(k/survei.length*100):0}%"></div></div><span class="w-8 text-right font-bold">${k}</span></div>`}).join('')}<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">${survei.length?[...survei].sort((a,b)=>b.dibuat-a.dibuat).map(kartuSurvei).join(''):'<p class="text-sm text-slate-500">Belum ada survei masuk.</p>'}</div></div>`;
+ else if(view==='statistik'){const ks={};tiket.forEach(t=>ks[t.kategori]=(ks[t.kategori]||0)+1);const arr=Object.entries(ks).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(a=>a[1]));
+  d.innerHTML=`<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6"><h2 class="font-heading font-extrabold text-lg mb-1">Laporan per Kategori</h2><p class="text-sm text-slate-500 mb-5">Dari ${tiket.length} laporan masuk.</p>${arr.length?arr.map(([k,n])=>`<div class="mb-3"><div class="flex justify-between text-sm mb-1"><span>${esc(k)}</span><strong>${n}</strong></div><div class="h-3 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-teal-500 rounded-full" style="width:${Math.round(n/mx*100)}%"></div></div></div>`).join(''):'<p class="text-sm text-slate-500">Belum ada data.</p>'}</div>`}
+ else if(view==='ekspor'){if(d.querySelector('#csv'))return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=['Nomor Tiket,Tanggal Laporan,Kategori,Nama,No WA,Judul,Isi,Status,Masuk Sistem'].concat([...tiket].sort((a,b)=>a.dibuat-b.dibuat).map(t=>[t.id,t.tglLapor,t.kategori,t.nama,t.hp,t.judul,t.isi,(STAT[t.status]||STAT[0]).l,fmt(t.dibuat)].map(q).join(','))).join('\n');
+  d.innerHTML=`<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3"><h2 class="font-heading font-extrabold text-lg">Ekspor Data Laporan (CSV)</h2><p class="text-sm text-slate-500">Salin teks di bawah, lalu tempel ke Excel atau Google Sheets (Data › Pisahkan teks ke kolom, pemisah koma).</p><textarea id="csv" readonly rows="10" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono !text-xs">${esc(csv)}</textarea><div class="flex items-center gap-3"><button type="button" id="salincsv" class="px-4 py-2.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-sm">Salin semua</button><span id="csvok" class="text-sm text-emerald-700" aria-live="polite"></span></div></div>`;
+  $('#salincsv').onclick=()=>navigator.clipboard.writeText(csv).then(()=>$('#csvok').textContent='Tersalin.',()=>{$('#csv').select();$('#csvok').textContent='Tekan Ctrl+C untuk menyalin.'})}
+ else if(view==='kontak'){if(d.querySelector('#fk'))return;
+  d.innerHTML=`<form id="fk" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 max-w-2xl" novalidate><h2 class="font-heading font-extrabold text-lg">Kontak &amp; Jam Layanan</h2><p class="text-sm text-slate-500">Perubahan langsung tampil di bar atas, kartu informasi, FAQ dan footer halaman pasien.</p>
+  <div><label for="kigd" class="block text-sm font-bold mb-1">Telepon IGD 24 jam</label><input id="kigd" value="${esc(KONTAK.igd)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"></div>
+  <div><label for="kwa" class="block text-sm font-bold mb-1">WhatsApp Humas</label><input id="kwa" value="${esc(KONTAK.wa)}" placeholder="0812-xxxx-xxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"></div>
+  <div><label for="kjam" class="block text-sm font-bold mb-1">Jam loket humas</label><input id="kjam" value="${esc(KONTAK.jam)}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"></div>
+  <div class="flex items-center gap-3"><button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Simpan</button><span id="kok" class="text-sm" aria-live="polite"></span></div></form>`;
+  $('#fk').addEventListener('submit',async e=>{e.preventDefault();const wa=$('#kwa').value.trim(),k={igd:$('#kigd').value.trim(),wa,waIntl:wa.replace(/\D/g,'').replace(/^0/,'62'),jam:$('#kjam').value.trim()},m=$('#kok');
+   try{await setDoc(doc(fs,'pengaturan','kontak'),k);KONTAK={...KONTAK,...k};applyKontak();m.textContent='Tersimpan.';m.className='text-sm text-emerald-700'}catch(err){m.textContent='Gagal menyimpan.';m.className='text-sm text-rose-700'}})}
+ else if(view==='akses'&&!d.querySelector('#fpw'))d.innerHTML=`<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3 max-w-2xl"><h2 class="font-heading font-extrabold text-lg">Akses Petugas</h2><p class="text-sm text-slate-600">Masuk sebagai: <strong>${esc(user?user.email:'')}</strong></p>
+ <p class="text-sm font-bold text-slate-800">Menambah petugas baru:</p><ol class="list-decimal pl-5 text-sm text-slate-700 space-y-1.5"><li>Buka <strong>Firebase Console › Authentication › Users</strong>, tekan <strong>Add user</strong>, isi email dan kata sandi petugas.</li><li>Buka <strong>Firestore Database › Rules</strong>, tambahkan email petugas ke daftar <code>PETUGAS</code>, lalu tekan <strong>Publish</strong>.</li><li>Untuk mencabut akses, hapus emailnya dari daftar <code>PETUGAS</code> dan hapus usernya di Authentication.</li></ol>
+ <form id="fpw" class="pt-4 mt-2 border-t border-slate-100 space-y-3" novalidate><h3 class="font-heading font-extrabold">Ganti kata sandi Anda</h3><p class="text-sm text-slate-600">Kami kirim tautan penggantian kata sandi ke email Anda.</p>
+ <div class="flex items-center gap-3"><button type="submit" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm">Kirim tautan ke email saya</button><span id="pwok" class="text-sm" aria-live="polite"></span></div></form></div>`;
+ if(view==='akses'&&$('#fpw')&&!$('#fpw').dataset.b){$('#fpw').dataset.b=1;$('#fpw').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwok');
+  try{await sendPasswordResetEmail(auth,user.email);m.textContent='Tautan terkirim. Cek kotak masuk email Anda.';m.className='text-sm text-emerald-700'}catch(err){m.textContent='Gagal mengirim email.';m.className='text-sm text-rose-700'}})}
+ icons()}
+function fillTiles(){const q=alat.trim().toLowerCase();
+ $('#tiles').innerHTML=TILES.map((g,gi)=>{const its=g.items.map((it,ii)=>({it,ii})).filter(x=>!q||x.it.l.toLowerCase().includes(q));if(!its.length)return'';
+  return`<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2"><i data-lucide="${g.ic}" class="w-4 h-4 text-slate-500"></i><h2 class="font-heading font-extrabold text-sm text-slate-900">${g.g}</h2></div><div class="p-4 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">${its.map(({it,ii})=>{const n=it.n?it.n():null;return`<button type="button" data-tile="${gi}.${ii}" class="relative flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-sky-50 focus:bg-sky-50 text-center transition min-h-[96px]"><span class="w-12 h-12 rounded-xl ${it.c} text-white flex items-center justify-center shadow-sm"><i data-lucide="${it.ic}" class="w-6 h-6"></i></span><span class="text-sm font-semibold text-slate-800 leading-tight">${it.l}</span>${n?`<span class="absolute top-2 right-2 min-w-[22px] px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold">${n}</span>`:''}</button>`}).join('')}</div></div>`}).join('')||'<p class="text-sm text-slate-500">Tidak ada menu yang cocok.</p>';icons()}
+function renderDaftar(){
+ const q=$('#cari').value.trim().toLowerCase(),f=$('#fstat').value;
+ const l=tiket.filter(t=>(f==='all'||(f==='proses'?(t.status===1||t.status===2):String(t.status)===f))&&(!q||[t.id,t.nama,t.judul,t.isi].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.dibuat-a.dibuat);
+ $('#daftar').innerHTML=l.length?l.map(t=>`<button type="button" data-id="${esc(t.id)}" class="w-full text-left p-4 hover:bg-slate-50 transition ${t.id===pilih?'bg-sky-50':''}"><div class="flex justify-between gap-2 items-start"><span class="font-mono text-xs font-extrabold text-sky-700">${esc(t.id)}</span>${badge(t.status)}</div><p class="font-bold text-sm text-slate-900 mt-1">${esc(t.judul)}</p><p class="text-xs text-slate-500 mt-0.5">${esc(t.kategori)} · ${t.anonim?'Anonim':esc(t.nama)} · ${esc(fmt(t.dibuat))}</p></button>`).join(''):`<p class="p-8 text-center text-sm text-slate-500">${tiket.length?'Tidak ada laporan yang cocok.':'Belum ada laporan masuk.'}</p>`}
+$('#daftar').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;pilih=b.dataset.id;konfirm=false;renderDaftar();renderDetail(true)});
+function renderDetail(force){
+ const d=$('#detail');if(!force&&d.contains(document.activeElement)&&document.activeElement.matches('textarea,select'))return;
+ const t=tiket.find(x=>x.id===pilih);
+ if(!t){d.innerHTML='<div class="py-12 text-center space-y-2"><p class="font-heading font-bold text-slate-800">Pilih salah satu tiket</p><p class="text-sm text-slate-500">Klik tiket untuk melihat detail keluhan dan memperbarui status.</p></div>';return}
+ d.innerHTML=`<div class="space-y-4"><div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100"><div><span class="font-mono text-xs font-extrabold text-sky-700">${esc(t.id)}</span><h3 class="font-heading font-extrabold text-slate-900 mt-0.5">${esc(t.judul)}</h3></div>${badge(t.status)}</div>
+ <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-sm"><div><span class="text-slate-400 block text-xs">Kategori</span><strong>${esc(t.kategori)}</strong></div><div><span class="text-slate-400 block text-xs">Pelapor</span><strong>${t.anonim?'Anonim':esc(t.nama)}</strong>${t.hp?`<span class="block text-xs text-slate-600">${esc(t.hp)}</span>`:''}</div><div><span class="text-slate-400 block text-xs">Tanggal laporan</span><strong>${esc(t.tglLapor?fmtD(t.tglLapor):'–')}</strong></div><div><span class="text-slate-400 block text-xs">Waktu masuk sistem</span><strong>${esc(fmt(t.dibuat))}</strong></div></div>
+ <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-100 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">${esc(t.isi)}</div>
+ <form id="fu" class="pt-3 border-t border-slate-100 space-y-3.5" novalidate><div><label for="ust" class="block text-sm font-bold text-slate-700 mb-1">Perbarui tahapan status</label><select id="ust" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-semibold">${STAT.map((s,i)=>`<option value="${i}" ${i===t.status?'selected':''}>${s.l}</option>`).join('')}</select></div>
+ <div><label for="unote" class="block text-sm font-bold text-slate-700 mb-1">Catatan tindak lanjut / jawaban resmi Humas <span class="text-rose-600">*</span></label><textarea id="unote" rows="3" placeholder="Jawaban ini dibaca pasien saat mengecek tiket..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5"></textarea></div>
+ <p id="umsg" class="text-sm" aria-live="polite"></p>
+ <div class="flex items-center gap-2"><button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold min-h-[44px]">Simpan &amp; Publikasikan</button><button type="button" id="hapus" class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm min-h-[44px]">Hapus</button></div>
+ ${konfirm?`<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2"><p class="text-sm font-bold text-rose-800">Hapus laporan ini secara permanen?</p><div class="flex gap-2"><button type="button" id="yaHapus" class="px-3 py-2 rounded-lg bg-rose-600 text-white text-sm font-bold">Ya, hapus</button><button type="button" id="batal" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm font-bold">Batal</button></div></div>`:''}</form>
+ <div class="pt-3 border-t border-slate-100"><p class="text-xs font-bold text-slate-400 mb-2">Riwayat status</p><div class="pl-2">${timeline(t)}</div></div></div>`;
+ $('#fu').addEventListener('submit',async e=>{e.preventDefault();const note=$('#unote').value.trim(),s=+$('#ust').value,m=$('#umsg');
+  if(!note){m.textContent='Tulis catatan tindak lanjut dulu.';m.className='text-sm text-rose-700';return}
+  const now=Date.now(),n={...t,status:s,diubah:now,riwayat:[...(t.riwayat||[]),{s,t:now,c:note}]};
+  try{await store.put('aduan',n);m.textContent='Tersimpan. Pasien kini melihat tanggapan ini.';m.className='text-sm text-emerald-700';document.activeElement.blur();setTimeout(()=>renderDetail(true),800)}
+  catch(err){m.textContent='Gagal menyimpan. Anda mungkin tidak punya izin mengubah data.';m.className='text-sm text-rose-700'}});
+ $('#hapus').onclick=()=>{konfirm=true;renderDetail(true)};
+ if(konfirm){$('#batal').onclick=()=>{konfirm=false;renderDetail(true)};$('#yaHapus').onclick=async()=>{try{await store.del('aduan',t.id);pilih=null;konfirm=false;renderHumas()}catch(e){$('#umsg').textContent='Gagal menghapus.'}}}
+}
+
+function renderAll(){
+ const rr=rata();$('#skor').textContent=rr?rr+' / 5.0':'Belum ada';
+ $('#ulasan').innerHTML=survei.length?[...survei].sort((a,b)=>b.dibuat-a.dibuat).slice(0,5).map(kartuSurvei).join(''):'<p class="text-sm text-slate-500">Belum ada ulasan. Jadilah yang pertama memberi penilaian.</p>';
+ if(!$('#p-humas').classList.contains('hidden'))renderHumas();
+ icons()}
+onSnapshot(doc(fs,'pengaturan','kontak'),sn=>{if(sn.exists()){KONTAK={...KONTAK,...sn.data()};applyKontak();renderAll()}},()=>{});
+onSnapshot(collection(fs,'survei'),q=>{survei=q.docs.map(s=>s.data());renderAll()},()=>{});
+onAuthStateChanged(auth,u=>{user=u;if(unsubA){unsubA();unsubA=null}
+ if(!u){admin=false;tiket=[];renderAll();return}
+ admin=null;loginMsg='';renderAll();
+ unsubA=onSnapshot(collection(fs,'aduan'),q=>{admin=true;tiket=q.docs.map(s=>s.data());renderAll()},()=>{loginMsg='Akun ini belum terdaftar sebagai petugas humas. Hubungi pengelola HALO MID.';admin=false;signOut(auth)});
+});
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
